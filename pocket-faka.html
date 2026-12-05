@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urgent Request from Your Wife 💌</title>
+<style>
+:root{--bg:#fff4f0;--card:#fff;--ink:#3a1f2b;--muted:#8a6573;--accent:#e8456b;--accent2:#ffd166;--line:#f3d3da;--ok:#25a55a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1217;--card:#2a1b22;--ink:#fbe9ee;--muted:#c49aa9;--accent:#ff6b8f;--line:#442834;color-scheme:dark}}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;display:flex;justify-content:center;overflow-x:hidden}
+.wrap{width:100%;max-width:440px;padding:20px 18px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(232,69,107,.12)}
+.alert{background:var(--accent);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;text-align:center;letter-spacing:.5px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.6}}
+.wallet{font-size:72px;text-align:center;margin-top:10px;animation:sad 2.4s ease-in-out infinite}
+@keyframes sad{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+h1{font-size:25px;margin:4px 0 6px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 14px;line-height:1.5}
+.meterlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.meter{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 16px}
+.meter i{display:block;height:100%;width:2%;background:var(--accent)}
+.box{background:var(--bg);border:1px dashed var(--line);border-radius:16px;padding:14px;text-align:center;margin-bottom:12px}
+.small{font-size:13px;color:var(--muted)}
+.amt{font-size:46px;font-weight:800;color:var(--accent);line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.chip{border:1.5px solid var(--line);padding:7px 12px;border-radius:999px;font-size:14px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+button{font-family:inherit;cursor:pointer}
+.yes{background:var(--ok);color:#fff;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700}
+.more{background:var(--accent2);color:#3a1f2b;border:0;border-radius:16px;padding:13px;font-size:16px;font-weight:700}
+.row{display:flex;justify-content:center;min-height:50px}
+.no{background:transparent;border:1.5px dashed var(--muted);color:var(--muted);border-radius:14px;padding:10px 16px;font-size:14px;transition:transform .15s}
+.done{display:none;text-align:center}
+.done .big{font-size:70px}
+.tip{background:var(--bg);border-radius:14px;padding:12px;margin-top:12px;font-size:15px;line-height:1.5}
+.fall{position:fixed;top:-40px;font-size:26px;pointer-events:none;animation:fall 3s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="card" id="main">
+  <div class="alert">🚨 URGENT REQUEST FOR HUSBAND 🚨</div>
+  <div class="wallet">👛</div>
+  <h1>My pocket is faka! 😭</h1>
+  <p class="sub">Your lovely wife needs your help.<br>Tomorrow is ghuraghuri day! 🛍️</p>
+
+  <div class="meterlbl"><span>Her pocket level</span><span>Faka 😭</span></div>
+  <div class="meter"><i></i></div>
+
+  <div class="box">
+   <div class="small">She is asking for</div>
+   <div class="amt">৳<span id="amt">2000</span></div>
+   <div class="small" id="note">(if you want to give more, she won’t say no 😜)</div>
+  </div>
+
+  <div class="box">
+   <div class="small">Tomorrow’s plan</div>
+   <div class="chips">
+    <span class="chip">🛍️ Shopping</span><span class="chip">🍜 Fuchka &amp; food</span><span class="chip">☕ Cafe</span><span class="chip">🚕 Rickshaw rides</span>
+   </div>
+  </div>
+
+  <p class="sub small">Request expires in <span class="timer" id="t">23:59:59</span> ⏳<br>After that she will make a sad face 🥺</p>
+
+  <div class="btns">
+   <button class="yes" id="yes">Send ৳<span id="yamt">2000</span> now 💸</button>
+   <button class="more" id="more">Give a little more 😎 (+৳500)</button>
+   <div class="row"><button class="no" id="no">No</button></div>
+  </div>
+ </div>
+
+ <div class="card done" id="done">
+  <div class="big">🥰</div>
+  <h1>Best husband ever!</h1>
+  <p class="sub">You are sending <b>৳<span id="final">2000</span></b> to your wife.<br>She is smiling so big right now 😍</p>
+  <div class="tip">🏦 Please send it to <b>my account</b> 😘<br>Then wait for fuchka &amp; a lot of love ❤️</div>
+  <p class="small" style="margin-top:14px">Thank you, Jaan! 💕</p>
+ </div>
+</div>
+<script>
+var base=2000,extra=0;
+var amt=document.getElementById('amt'),yamt=document.getElementById('yamt');
+function show(){var v=base+extra;amt.textContent=v;yamt.textContent=v;}
+var moreLines=['Wow, so generous! 😍','Now we are talking! 🤩','Best husband award 🏆','She is crying happy tears 🥹','OK, that is enough, thank you 😂'];
+document.getElementById('more').onclick=function(){
+ extra+=500;show();
+ document.getElementById('note').textContent=moreLines[Math.min(extra/500-1,moreLines.length-1)];
+};
+var no=document.getElementById('no'),tries=0;
+var lines=['No','Are you sure? 🥺','Think again…','Pleaseee 😭','Last chance!','She will be sad 💔'];
+function dodge(){
+ tries++;
+ no.textContent=lines[Math.min(tries,lines.length-1)];
+ no.style.transform='translate('+(Math.random()*120-60)+'px,'+(Math.random()*30-15)+'px)';
+}
+no.onmouseenter=dodge;
+no.ontouchstart=function(e){e.preventDefault();dodge();};
+no.onclick=function(e){e.preventDefault();dodge();};
+document.getElementById('yes').onclick=function(){
+ document.getElementById('final').textContent=base+extra;
+ document.getElementById('main').style.display='none';
+ document.getElementById('done').style.display='block';
+ window.scrollTo(0,0);
+ var em=['💸','❤️','🎉','🥰','💕','👛'];
+ for(var i=0;i<30;i++){(function(i){setTimeout(function(){
+  var s=document.createElement('span');s.className='fall';s.textContent=em[i%em.length];
+  s.style.left=Math.random()*95+'vw';document.body.appendChild(s);
+  setTimeout(function(){s.remove();},3200);},i*90);})(i);}
+};
+var left=24*3600-1;
+setInterval(function(){
+ if(left>0)left--;
+ var h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
+ document.getElementById('t').textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0');}).join(':');
+},1000);
+</script>
+</body>
+</html>
